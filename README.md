@@ -6,7 +6,9 @@ A Hebrew RTL portfolio and services website, with a light blue and white palette
 
 ## Website
 
-https://slava-repair.github.io/vc-digital/
+https://vcdigital.co.il/
+
+`www.vcdigital.co.il` points to the same site. GitHub Pages uses the custom domain in `CNAME`; preserve this file when updating the website.
 
 ## Editing
 
