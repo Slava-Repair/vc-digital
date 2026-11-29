@@ -6,7 +6,21 @@ window.VC_CONTENT = {
     { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/vc-digital-37.jpg', label:'וידאו' },
     { id:'photo-1', category:'photo', type:'placeholder', title:'רגעים בתמונות', description:'בקרוב: תצלומים ודוגמאות לעיבוד תמונה.', visual:'photo', label:'צילום' },
     { id:'video-2', category:'video', type:'placeholder', title:'הסיפור שמתחבא בחומרים שלכם', description:'כאן יוצגו סרטים שנוצרו מתמונות ומסרטונים.', visual:'wave', label:'וידאו' },
-    { id:'web-1', category:'web', type:'placeholder', title:'אתרים עם אופי', description:'דוגמאות לאתרים יתווספו לתיק העבודות בקרוב.', visual:'web', label:'אתרים' }
+    {
+      id: 'room-to-shine',
+      category: 'web',
+      type: 'site',
+      title: 'Room to Shine',
+      label: 'בניית אתרים וקידום אורגני (SEO)',
+      description: 'אתר התדמית של קינטסוגי סטייל, מיזם האופנה והיצירה של בתאל גרין. האתר מציג את סיפור המיזם, תצוגות אופנה, גלריות וסרטונים.',
+      details: [
+        'פיתוח אתר בעברית המותאם גם לטלפון.',
+        'SEO טכני: כותרות ותיאורי עמודים, מפת אתר ועמוד ייעודי לווידאו.'
+      ],
+      url: 'https://roomtoshine.co.il/',
+      image: 'assets/room-to-shine.jpg',
+      alt: 'קולאז׳ מתצוגות האופנה ומהיצירות באתר Room to Shine'
+    }
   ],
   services: {
     video: { title:'צילום ועריכת וידאו', intro:'מרכיבים סיפור מתוך החומרים הקיימים או מתכננים צילום שמתאים לפרויקט שלכם.', items:['צילום ועריכה של סרטונים','עריכת חומרי גלם שאתם מספקים','סרטים מתמונות ומסרטונים משפחתיים','שילוב מוזיקה, כותרות ועיצוב לסרטון'], note:'כדי להתחיל, שלחו תיאור של הרעיון, אורך רצוי לסרטון ודוגמה לסגנון שאתם אוהבים.' },

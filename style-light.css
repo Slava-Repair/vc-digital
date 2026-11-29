@@ -42,3 +42,48 @@ h1,h2,h3{letter-spacing:0;line-height:1.2}h1{font-size:clamp(62px,6.7vw,90px);fo
   object-fit: contain;
   background: #0b1019;
 }
+
+.work-visual.site-visual {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #f4ebee;
+  border-color: #8f687851;
+}
+.site-address {
+  z-index: 1;
+  display: block;
+  padding: .5rem 1rem;
+  color: #622f4a;
+  text-align: center;
+  background: #fff5f8;
+  font-size: .85rem;
+  line-height: 1.35;
+}
+.work-visual.site-visual img {
+  display: block;
+  object-fit: cover;
+}
+.work-details {
+  margin: .7rem 0 1rem;
+  padding-inline-start: 1.2rem;
+  color: #4d6b84;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.work-site-link {
+  display: inline-flex;
+  max-width: 100%;
+  padding: .65rem 1rem;
+}
+@media (min-width: 801px) {
+  .portfolio-grid[data-filter='web'] .work-web:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .portfolio-grid[data-filter='web'] .work-web:only-child .work-info {
+    padding-top: 0;
+  }
+}

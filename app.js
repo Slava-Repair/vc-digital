@@ -75,11 +75,14 @@ function openPortfolioVideo(trigger, item) {
 }
 
 function renderPortfolio(filter='all'){
+  grid.dataset.filter = filter;
   grid.replaceChildren();
   content.portfolio.filter(item=>filter==='all'||item.category===filter).forEach(item=>{
     const article=document.createElement('article');article.className=`work-card work-${item.category}`;article.dataset.category=item.category;
     const isVideo = item.type === 'video' || item.type === 'youtube';
-    const visual=document.createElement(item.type==='image'||isVideo?'button':'div');visual.className=`work-visual ${item.type==='placeholder'?'placeholder visual-'+item.visual:'has-image'}`;
+    const isSite = item.type === 'site';
+    const visual = document.createElement(isSite ? 'a' : item.type === 'image' || isVideo ? 'button' : 'div');
+    visual.className = `work-visual ${item.type === 'placeholder' ? 'placeholder visual-' + item.visual : 'has-image'}`;
     if(item.type==='image'){
       visual.type='button';visual.setAttribute('aria-label',`פתיחה: ${item.title}`);
       const img=document.createElement('img');img.src=item.image;img.alt=item.alt||item.title;img.loading='lazy';img.width=1254;img.height=1254;visual.append(img);
@@ -101,8 +104,36 @@ function renderPortfolio(filter='all'){
       play.textContent = '▶';
       visual.append(play);
       visual.addEventListener('click', () => openPortfolioVideo(visual, item));
+    } else if (isSite) {
+      visual.href = item.url;
+      visual.classList.add('site-visual');
+      visual.setAttribute('aria-label', `לאתר ${item.title}`);
+      const address = document.createElement('span');
+      address.className = 'site-address';
+      address.dir = 'ltr';
+      address.textContent = new URL(item.url).hostname;
+      const image = document.createElement('img');
+      image.src = item.image;
+      image.alt = item.alt;
+      image.loading = 'lazy';
+      visual.append(address, image);
     } else {visual.setAttribute('aria-hidden','true');visual.innerHTML=visualIcons[item.visual]||visualIcons.photo;const badge=document.createElement('span');badge.className='coming-badge';badge.textContent='העבודות יעלו בקרוב';visual.append(badge);}
-    const info=document.createElement('div');info.className='work-info';const label=document.createElement('span');label.className='work-label';label.textContent=item.label;const h3=document.createElement('h3');h3.textContent=item.title;const description=document.createElement('p');description.textContent=item.description;info.append(label,h3,description);article.append(visual,info);grid.append(article);
+    const info=document.createElement('div');info.className='work-info';const label=document.createElement('span');label.className='work-label';label.textContent=item.label;const h3=document.createElement('h3');h3.textContent=item.title;const description=document.createElement('p');description.textContent=item.description;info.append(label,h3,description);
+    if (isSite) {
+      const details = document.createElement('ul');
+      details.className = 'work-details';
+      item.details.forEach(text => {
+        const detail = document.createElement('li');
+        detail.textContent = text;
+        details.append(detail);
+      });
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.className = 'button button-outline work-site-link';
+      link.textContent = `לאתר ${item.title}`;
+      info.append(details, link);
+    }
+    article.append(visual,info);grid.append(article);
   });
 }
 document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderPortfolio(button.dataset.filter);}));
