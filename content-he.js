@@ -3,7 +3,7 @@ window.VC_CONTENT = {
   contact: { phone: '052-239-5151', international: '972522395151', email: 'demslava@gmail.com' },
   portfolio: [
     { id:'identity', category:'design', type:'image', title:'השפה החזותית של VC Digital', description:'הלוגו והצבעוניות של הפרויקט.', image:'assets/vc-digital-logo.png', alt:'לוגו VC Digital עם סרט צילום וגלי קול', label:'קונספט למותג' },
-    { id:'video-1', category:'video', type:'placeholder', title:'צילום ועריכת וידאו', description:'מבחר עבודות וידאו יעלה כאן בקרוב.', visual:'film', label:'וידאו' },
+    { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/vc-digital-37.jpg', label:'וידאו' },
     { id:'photo-1', category:'photo', type:'placeholder', title:'רגעים בתמונות', description:'בקרוב: תצלומים ודוגמאות לעיבוד תמונה.', visual:'photo', label:'צילום' },
     { id:'video-2', category:'video', type:'placeholder', title:'הסיפור שמתחבא בחומרים שלכם', description:'כאן יוצגו סרטים שנוצרו מתמונות ומסרטונים.', visual:'wave', label:'וידאו' },
     { id:'web-1', category:'web', type:'placeholder', title:'אתרים עם אופי', description:'דוגמאות לאתרים יתווספו לתיק העבודות בקרוב.', visual:'web', label:'אתרים' }

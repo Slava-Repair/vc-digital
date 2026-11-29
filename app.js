@@ -22,25 +22,85 @@ const visualIcons = {
   web:'<svg viewBox="0 0 100 76"><rect x="9" y="10" width="82" height="56" rx="5"/><path d="M9 24h82m-72-7h1m7 0h1m7 0h1M21 36h25v19H21zm35 0h23M56 45h23m-23 9h17"/></svg>'
 };
 function openDialog(trigger, fill){dialogTrigger=trigger;dialogContent.replaceChildren();fill(dialogContent);dialog.showModal();document.body.classList.add('dialog-open');}
-function closeDialog(){dialog.close();document.body.classList.remove('dialog-open');dialogTrigger?.focus();}
+function closeDialog(){dialog.close();}
 dialog.querySelector('.dialog-close').addEventListener('click',closeDialog);
-dialog.addEventListener('cancel',()=>{document.body.classList.remove('dialog-open');});
+dialog.addEventListener('close', () => {
+  const video = dialogContent.querySelector('video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  dialogContent.replaceChildren();
+  document.body.classList.remove('dialog-open');
+  dialogTrigger?.focus();
+});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
+
+function openPortfolioVideo(trigger, item) {
+  openDialog(trigger, container => {
+    const title = document.createElement('h2');
+    title.id = 'dialog-title';
+    title.textContent = item.title;
+    container.append(title);
+
+    if (item.type === 'video') {
+      const video = document.createElement('video');
+      video.className = 'video-frame local-video';
+      video.setAttribute('aria-labelledby', title.id);
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.src = item.src;
+      if (item.image) video.poster = item.image;
+      container.append(video);
+      return;
+    }
+
+    const id = String(item.youtubeId || '');
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+      const message = document.createElement('p');
+      message.textContent = 'הסרטון אינו זמין כרגע.';
+      container.append(message);
+      return;
+    }
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+    frame.title = item.title;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.className = 'video-frame';
+    container.append(frame);
+  });
+}
 
 function renderPortfolio(filter='all'){
   grid.replaceChildren();
   content.portfolio.filter(item=>filter==='all'||item.category===filter).forEach(item=>{
     const article=document.createElement('article');article.className=`work-card work-${item.category}`;article.dataset.category=item.category;
-    const visual=document.createElement(item.type==='image'||item.type==='youtube'?'button':'div');visual.className=`work-visual ${item.type==='placeholder'?'placeholder visual-'+item.visual:'has-image'}`;
+    const isVideo = item.type === 'video' || item.type === 'youtube';
+    const visual=document.createElement(item.type==='image'||isVideo?'button':'div');visual.className=`work-visual ${item.type==='placeholder'?'placeholder visual-'+item.visual:'has-image'}`;
     if(item.type==='image'){
       visual.type='button';visual.setAttribute('aria-label',`פתיחה: ${item.title}`);
       const img=document.createElement('img');img.src=item.image;img.alt=item.alt||item.title;img.loading='lazy';img.width=1254;img.height=1254;visual.append(img);
       const expand=document.createElement('span');expand.className='expand-mark';expand.textContent='+';expand.setAttribute('aria-hidden','true');visual.append(expand);
       visual.addEventListener('click',()=>openDialog(visual,container=>{const title=document.createElement('h2');title.id='dialog-title';title.textContent=item.title;const image=document.createElement('img');image.src=item.image;image.alt=item.alt||item.title;image.className='dialog-image';container.append(title,image);}));
-    } else if(item.type==='youtube'){
-      visual.type='button';visual.classList.add('youtube-visual');visual.setAttribute('aria-label',`צפייה: ${item.title}`);
-      if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='';img.loading='lazy';visual.append(img);}visual.insertAdjacentHTML('beforeend',visualIcons.film);
-      visual.addEventListener('click',()=>openDialog(visual,container=>{const title=document.createElement('h2');title.id='dialog-title';title.textContent=item.title;const id=String(item.youtubeId||'');if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){const p=document.createElement('p');p.textContent='הסרטון אינו זמין כרגע.';container.append(title,p);return;}const frame=document.createElement('iframe');frame.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;frame.title=item.title;frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.className='video-frame';container.append(title,frame);}));
+    } else if(isVideo){
+      visual.type = 'button';
+      visual.setAttribute('aria-label', `צפייה: ${item.title}`);
+      if (item.image) {
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = '';
+        img.loading = 'lazy';
+        visual.append(img);
+      }
+      const play = document.createElement('span');
+      play.className = 'video-play';
+      play.setAttribute('aria-hidden', 'true');
+      play.textContent = '▶';
+      visual.append(play);
+      visual.addEventListener('click', () => openPortfolioVideo(visual, item));
     } else {visual.setAttribute('aria-hidden','true');visual.innerHTML=visualIcons[item.visual]||visualIcons.photo;const badge=document.createElement('span');badge.className='coming-badge';badge.textContent='העבודות יעלו בקרוב';visual.append(badge);}
     const info=document.createElement('div');info.className='work-info';const label=document.createElement('span');label.className='work-label';label.textContent=item.label;const h3=document.createElement('h3');h3.textContent=item.title;const description=document.createElement('p');description.textContent=item.description;info.append(label,h3,description);article.append(visual,info);grid.append(article);
   });

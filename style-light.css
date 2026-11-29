@@ -16,3 +16,29 @@ h1,h2,h3{letter-spacing:0;line-height:1.2}h1{font-size:clamp(62px,6.7vw,90px);fo
 @media(max-width:1150px){.hero-actions .button{font-size:15px}.hero-description{font-size:18px}.art-tag{font-size:13px}.service-card p{min-height:auto}.hero-caption{font-size:14px}}
 @media(max-width:800px){nav{background:#f5fbfff5;box-shadow:0 18px 25px #477ba51f}nav>a{font-size:18px}.hero-glow{background:radial-gradient(ellipse at 75% 40%,#ffffff48,transparent 65%)}h1{font-size:clamp(58px,10vw,80px);line-height:1.12}.hero-description{font-size:19px}.hero .eyebrow,.section-heading .eyebrow{font-size:14px;letter-spacing:.03em}.hero-actions .button{font-size:16px}.hero-caption{font-size:14px}.art-tag{font-size:13px}.tag-top{left:auto;right:-15px}.tag-bottom{right:auto;left:-15px}.hero-bottom{font-size:13px}.section-heading h2,.approach-copy h2{font-size:39px}.section-intro{font-size:17px}.service-card h3{font-size:27px}.service-card p{font-size:17px}.service-kicker{font-size:13px}.service-tags span{font-size:13px}.help-strip p{font-size:16px}.help-strip .button{margin-left:0;margin-inline-start:63px}.work-info h3{font-size:24px}.work-info p{font-size:16px}.filter{font-size:16px}.process h3{font-size:25px}.contact h2{font-size:47px}.contact-inner>p:not(.eyebrow){font-size:18px}.contact-details{font-size:15px}.detail-dialog h2{font-size:33px}.binary-wallpaper{background-size:100% 100%,100% 100%,540px 383px}}
 @media(max-width:480px){.brand-name small{font-size:11px}h1{font-size:59px;line-height:1.13}.hero-description{font-size:18px}.hero-copy .eyebrow{font-size:14px;letter-spacing:.02em}.hero-caption{font-size:13px}.art-tag{font-size:12px}.tag-top{left:auto;right:-9px}.tag-bottom{right:auto;left:-10px}.art-code{left:auto;right:15px;font-size:12px}.hero-bottom{font-size:12px}.section-heading h2,.approach-copy h2{font-size:36px}.service-card p{font-size:17px}.service-kicker{font-size:14px}.service-tags span{font-size:13px}.service-card h3{font-size:30px}.text-button{font-size:16px}.help-strip h3{font-size:25px}.help-strip .button{margin-left:0;margin-inline-start:50px;font-size:15px}.help-strip p{font-size:16px}.work-info h3{font-size:27px}.work-info p{font-size:17px}.filter{font-size:15px;padding:8px 13px}.approach-copy>p:not(.eyebrow){font-size:18px}.signature>span:last-child{font-size:13px;padding-left:0;padding-inline-start:13px}.process h3{font-size:25px}.process p{font-size:17px}.contact h2{font-size:40px}.footer-inner{font-size:13px}.detail-dialog h2{font-size:31px}.binary-wallpaper{background-size:100% 100%,100% 100%,510px 362px}}
+
+.video-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: #133c70ed;
+  box-shadow: 0 2px 12px #0005;
+  font-size: 1.15rem;
+}
+.work-visual:hover .video-play,
+.work-visual:focus-visible .video-play {
+  background: #1763c6;
+}
+.local-video {
+  display: block;
+  aspect-ratio: auto;
+  max-height: 68dvh;
+  object-fit: contain;
+  background: #0b1019;
+}
