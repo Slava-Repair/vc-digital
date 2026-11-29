@@ -136,7 +136,20 @@ function renderPortfolio(filter='all'){
     article.append(visual,info);grid.append(article);
   });
 }
-document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderPortfolio(button.dataset.filter);}));
+const portfolioFilters = [...document.querySelectorAll('.portfolio-filters .filter')];
+function selectPortfolioFilter(filter) {
+  portfolioFilters.forEach(button => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  renderPortfolio(filter);
+}
+portfolioFilters.forEach(button => {
+  button.addEventListener('click', () => selectPortfolioFilter(button.dataset.filter));
+});
 document.querySelectorAll('.service-detail').forEach(button=>button.addEventListener('click',()=>{const service=content.services[button.dataset.service];openDialog(button,container=>{const eyebrow=document.createElement('p');eyebrow.className='eyebrow';eyebrow.textContent='שירותי VC Digital';const title=document.createElement('h2');title.id='dialog-title';title.textContent=service.title;const intro=document.createElement('p');intro.textContent=service.intro;const ul=document.createElement('ul');service.items.forEach(text=>{const li=document.createElement('li');li.textContent=text;ul.append(li);});const note=document.createElement('p');note.className='dialog-note';note.textContent=service.note;const link=document.createElement('a');link.className='button button-primary';link.textContent='בואו נדבר בוואטסאפ';link.href=`${whatsapp}?text=${encodeURIComponent('היי סלבה! אשמח לפרטים על השירות: '+service.title+'.')}`;link.target='_blank';link.rel='noopener noreferrer';container.append(eyebrow,title,intro,ul,note,link);});}));
-renderPortfolio();
+const portfolioParams = new URLSearchParams(location.search);
+const linkedFilter = portfolioParams.get('portfolio') ?? (portfolioParams.get('view') === 'room-to-shine' ? 'web' : 'all');
+selectPortfolioFilter(portfolioFilters.some(button => button.dataset.filter === linkedFilter) ? linkedFilter : 'all');
 document.querySelector('#year').textContent=String(new Date().getFullYear());

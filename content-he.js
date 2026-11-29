@@ -4,8 +4,17 @@ window.VC_CONTENT = {
   portfolio: [
     { id:'identity', category:'design', type:'image', title:'השפה החזותית של VC Digital', description:'הלוגו והצבעוניות של הפרויקט.', image:'assets/vc-digital-logo.png', alt:'לוגו VC Digital עם סרט צילום וגלי קול', label:'קונספט למותג' },
     { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/vc-digital-37.jpg', label:'וידאו' },
-    { id:'photo-1', category:'photo', type:'placeholder', title:'רגעים בתמונות', description:'בקרוב: תצלומים ודוגמאות לעיבוד תמונה.', visual:'photo', label:'צילום' },
-    { id:'video-2', category:'video', type:'placeholder', title:'הסיפור שמתחבא בחומרים שלכם', description:'כאן יוצגו סרטים שנוצרו מתמונות ומסרטונים.', visual:'wave', label:'וידאו' },
+    { id:'photo-1', category:'photo', type:'placeholder', title:'צילום ועיבוד תמונות', description:'בקרוב: תצלומים ודוגמאות לעיבוד תמונה.', visual:'photo', label:'צילום' },
+    {
+      id: 'gady',
+      category: 'moments',
+      type: 'video',
+      title: 'משחק על כסף',
+      label: 'החייאת תמונות',
+      description: 'סרט קצר שנוצר מתצלומים, עם תנועה, מעברים ופסקול.',
+      src: 'assets/vc-digital-gady.mp4',
+      image: 'assets/vc-digital-gady.jpg'
+    },
     {
       id: 'room-to-shine',
       category: 'web',
