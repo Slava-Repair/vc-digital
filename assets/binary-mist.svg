@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="440" viewBox="0 0 620 440">
   <defs><filter id="mist" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation=".65"/></filter></defs>
-  <g fill="#236bc6" font-family="Consolas,Menlo,monospace" font-size="34" letter-spacing="17" filter="url(#mist)">
+  <g fill="#a8d7ff" opacity=".8" font-family="Consolas,Menlo,monospace" font-size="34" letter-spacing="17" filter="url(#mist)">
     <text x="10" y="42" opacity=".14">0 1 0 0 1 1 0 1</text>
     <text x="-21" y="98" opacity=".09">1 0 1 1 0 0 1 0</text>
     <text x="15" y="153" opacity=".16">0 0 1 0 1 1 0 0</text>
