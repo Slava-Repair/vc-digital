@@ -37,6 +37,42 @@ window.VC_CONTENT = {
       height: 1200,
       pdf: 'assets/transitions-2013.pdf'
     },
+    {
+      id: 'holon-gymnastics',
+      category: 'design',
+      type: 'image',
+      title: 'גרנד פרי חולון',
+      label: 'עיצוב עטיפת DVD',
+      description: 'עטיפה לתחרות התעמלות אמנותית בחולון, 2009.',
+      image: 'assets/holon-gymnastics.webp',
+      alt: 'עטיפה בגוני ירוק ובה מתעמלת עם כדור אדום',
+      width: 1400,
+      height: 1377
+    },
+    {
+      id: 'mirage-19',
+      category: 'design',
+      type: 'image',
+      title: 'Мираж 19',
+      label: 'עיצוב עטיפה',
+      description: 'עיצוב עטיפה עם תצלום של פטרה וטיפוגרפיה אנכית.',
+      image: 'assets/mirage-19.webp',
+      alt: 'עטיפה עם תצלום של פטרה וכותרת ברוסית',
+      width: 1400,
+      height: 1377
+    },
+    {
+      id: 'ritmo-2008',
+      category: 'design',
+      type: 'image',
+      title: 'Ritmo 2008',
+      label: 'עיצוב דיסק',
+      description: 'גרפיקה להדפסה על דיסק עם תצלום רקדניות.',
+      image: 'assets/ritmo-2008.webp',
+      alt: 'דיסק בעיצוב צבעוני עם רקדניות ותאריך 2008',
+      width: 1370,
+      height: 1370
+    },
     { id:'photo-1', category:'photo', type:'placeholder', title:'צילום ועיבוד תמונות', description:'בקרוב: תצלומים ודוגמאות לעיבוד תמונה.', visual:'photo', label:'צילום' },
     {
       id: 'gady',
