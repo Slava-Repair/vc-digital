@@ -1,6 +1,6 @@
 @media (min-width: 801px) {
   body {
-    font-size:21.25px;
+    font-size:26.5625px;
     line-height: 1.55;
   }
 
@@ -8,8 +8,8 @@
   .section { padding-block: 64px; }
   .header { height: 70px; }
   .brand { gap: 10px; }
-  .brand-symbol { font-size: 37px; width: 51px; letter-spacing: -12px; }
-  .brand-name { font-size: 22px; }
+  .brand-symbol { font-size: 46.25px; width: 51px; letter-spacing: -12px; }
+  .brand-name { font-size: 27.5px; }
   .brand-name small { margin-top: 4px; }
   nav { gap: 24px; }
 
@@ -21,18 +21,18 @@
   }
   .hero-copy .eyebrow { margin-bottom: 16px; }
   .hero h1 {
-    font-size: clamp(42px, 4.4vw, 61px);
+    font-size: clamp(52.5px, 5.5vw, 76.25px);
     font-weight: 650;
     line-height: 1.09;
     margin-bottom: 16px;
   }
   .hero-description {
-    font-size:23.75px;
+    font-size:29.6875px;
     line-height: 1.55;
     margin-bottom: 22px;
   }
   .hero-caption,
-  .hero-bottom { font-size:17.5px; }
+  .hero-bottom { font-size:21.875px; }
   .hero-caption { margin-top: 15px; }
   .hero-bottom { padding-block: 12px; }
   .hero-art {
@@ -54,7 +54,7 @@
   .services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .section-heading { margin-bottom: 26px; }
   .section-heading .eyebrow { margin-bottom: 10px; }
-  .section-heading h2, .approach-copy h2 { font-size: clamp(30px, 3vw, 40px); }
+  .section-heading h2, .approach-copy h2 { font-size: clamp(37.5px, 3.75vw, 50px); }
   .service-card {
     padding: 18px 16px 15px;
     border-radius: 13px;
@@ -68,7 +68,7 @@
   }
   .service-icon svg { width: 21px; height: 21px; }
   .service-kicker { margin-bottom: 4px; }
-  .service-card h3 { font-size: 24px; margin-bottom: 8px; }
+  .service-card h3 { font-size: 30px; margin-bottom: 8px; }
   .service-card p { min-height: 0; margin-bottom: 14px; line-height: 1.55; }
   .service-tags { gap: 4px; margin-bottom: 13px; }
   .service-tags span { padding: 2px 6px; }
@@ -80,12 +80,12 @@
     gap: 14px;
   }
   .help-symbol { width: 36px; height: 36px; }
-  .help-strip h3 { font-size: 22px; margin-bottom: 4px; }
+  .help-strip h3 { font-size: 27.5px; margin-bottom: 4px; }
   .work-info { padding-top: 10px; }
-  .work-info h3 { font-size: 23px; margin-bottom: 5px; }
+  .work-info h3 { font-size: 28.75px; margin-bottom: 5px; }
   .work-label { margin-bottom: 5px; }
   .portfolio-channel { margin-top: 32px; }
-  .contact h2 { font-size: clamp(36px, 4vw, 51px); }
+  .contact h2 { font-size: clamp(45px, 5vw, 63.75px); }
 }
 
 @media (min-width: 801px) and (max-width: 960px) {
