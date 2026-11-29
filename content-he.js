@@ -5,6 +5,16 @@ window.VC_CONTENT = {
     { id:'identity', category:'design', type:'image', title:'השפה החזותית של VC Digital', description:'הלוגו והצבעוניות של הפרויקט.', image:'assets/vc-digital-logo.png', alt:'לוגו VC Digital עם סרט צילום וגלי קול', label:'קונספט למותג' },
     { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/vc-digital-37.jpg', label:'וידאו' },
     {
+      id: 'endless-waves-2013',
+      category: 'video',
+      type: 'video',
+      title: 'Endless Waves',
+      label: 'מופע מחול',
+      description: 'קטע הפתיחה ממופע המחול ״מעברים״ של בית הספר למחול במתנ״ס קולייר, 2013.',
+      src: 'assets/endless-waves-2013.mp4',
+      image: 'assets/endless-waves-2013.jpg'
+    },
+    {
       id: 'transitions-poster',
       category: 'design',
       type: 'image',
