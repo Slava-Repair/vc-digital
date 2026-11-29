@@ -2,7 +2,7 @@
 window.VC_CONTENT = {
   contact: { phone: '052-239-5151', international: '972522395151', email: 'demslava@gmail.com' },
   portfolio: [
-    { id:'identity', category:'design', type:'image', title:'השפה החזותית של VC Digital', description:'הלוגו והצבעוניות של הפרויקט.', image:'assets/vc-digital-logo.png', alt:'לוגו VC Digital עם סרט צילום וגלי קול', label:'קונספט למותג' },
+    { id:'identity', category:'design', type:'image', title:'השפה החזותית של VC Digital', description:'הלוגו והצבעוניות של הפרויקט.', image:'assets/vc-digital-logo-restored.png', alt:'לוגו VC Digital עם סרט צילום וגלי קול', label:'קונספט למותג' },
     { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/vc-digital-37.jpg', label:'וידאו' },
     {
       id: 'sweet-eighteen',
