@@ -1,0 +1,51 @@
+'use strict';
+const content = window.VC_CONTENT;
+const whatsapp = `https://wa.me/${content.contact.international}`;
+document.querySelectorAll('.contact-whatsapp').forEach(a => a.href = whatsapp);
+document.querySelectorAll('.contact-email').forEach(a => {a.href = `mailto:${content.contact.email}`; if(a.closest('.contact-details')) a.textContent = content.contact.email;});
+document.querySelectorAll('.contact-phone').forEach(a => {a.href = `tel:+${content.contact.international}`; a.textContent = content.contact.phone;});
+
+const mobileToggle = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+mobileToggle.addEventListener('click', () => {const open = mobileToggle.getAttribute('aria-expanded') !== 'true'; mobileToggle.setAttribute('aria-expanded', String(open)); mobileToggle.setAttribute('aria-label',open ? 'סגירת התפריט' : 'פתיחת התפריט'); navigation.classList.toggle('is-open',open);});
+navigation.querySelectorAll('a').forEach(a => a.addEventListener('click',() => {mobileToggle.setAttribute('aria-expanded','false');mobileToggle.setAttribute('aria-label','פתיחת התפריט');navigation.classList.remove('is-open');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileToggle.setAttribute('aria-expanded','false');navigation.classList.remove('is-open');}});
+
+const grid = document.querySelector('#portfolio-grid');
+const dialog = document.querySelector('#detail-dialog');
+const dialogContent = document.querySelector('#dialog-content');
+let dialogTrigger;
+const visualIcons = {
+  film:'<svg viewBox="0 0 100 76"><rect x="13" y="9" width="74" height="58" rx="6"/><path d="M24 9v58m52-58v58M13 24h11m-11 14h11m-11 14h11m52-28h11M76 38h11M76 52h11"/><path class="play-path" d="m43 26 19 12-19 12z"/></svg>',
+  photo:'<svg viewBox="0 0 100 76"><rect x="15" y="7" width="70" height="62" rx="5"/><circle cx="63" cy="25" r="7"/><path d="m15 57 23-23 22 22 11-11 14 14"/></svg>',
+  wave:'<div class="wave-bars">'+Array.from({length:29},(_,i)=>`<i style="--h:${15+((i*31+i*i*7)%65)}%"></i>`).join('')+'</div>',
+  web:'<svg viewBox="0 0 100 76"><rect x="9" y="10" width="82" height="56" rx="5"/><path d="M9 24h82m-72-7h1m7 0h1m7 0h1M21 36h25v19H21zm35 0h23M56 45h23m-23 9h17"/></svg>'
+};
+function openDialog(trigger, fill){dialogTrigger=trigger;dialogContent.replaceChildren();fill(dialogContent);dialog.showModal();document.body.classList.add('dialog-open');}
+function closeDialog(){dialog.close();document.body.classList.remove('dialog-open');dialogTrigger?.focus();}
+dialog.querySelector('.dialog-close').addEventListener('click',closeDialog);
+dialog.addEventListener('cancel',()=>{document.body.classList.remove('dialog-open');});
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
+
+function renderPortfolio(filter='all'){
+  grid.replaceChildren();
+  content.portfolio.filter(item=>filter==='all'||item.category===filter).forEach(item=>{
+    const article=document.createElement('article');article.className=`work-card work-${item.category}`;article.dataset.category=item.category;
+    const visual=document.createElement(item.type==='image'||item.type==='youtube'?'button':'div');visual.className=`work-visual ${item.type==='placeholder'?'placeholder visual-'+item.visual:'has-image'}`;
+    if(item.type==='image'){
+      visual.type='button';visual.setAttribute('aria-label',`פתיחה: ${item.title}`);
+      const img=document.createElement('img');img.src=item.image;img.alt=item.alt||item.title;img.loading='lazy';img.width=1254;img.height=1254;visual.append(img);
+      const expand=document.createElement('span');expand.className='expand-mark';expand.textContent='+';expand.setAttribute('aria-hidden','true');visual.append(expand);
+      visual.addEventListener('click',()=>openDialog(visual,container=>{const title=document.createElement('h2');title.id='dialog-title';title.textContent=item.title;const image=document.createElement('img');image.src=item.image;image.alt=item.alt||item.title;image.className='dialog-image';container.append(title,image);}));
+    } else if(item.type==='youtube'){
+      visual.type='button';visual.classList.add('youtube-visual');visual.setAttribute('aria-label',`צפייה: ${item.title}`);
+      if(item.image){const img=document.createElement('img');img.src=item.image;img.alt='';img.loading='lazy';visual.append(img);}visual.insertAdjacentHTML('beforeend',visualIcons.film);
+      visual.addEventListener('click',()=>openDialog(visual,container=>{const title=document.createElement('h2');title.id='dialog-title';title.textContent=item.title;const id=String(item.youtubeId||'');if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){const p=document.createElement('p');p.textContent='הסרטון אינו זמין כרגע.';container.append(title,p);return;}const frame=document.createElement('iframe');frame.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;frame.title=item.title;frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.className='video-frame';container.append(title,frame);}));
+    } else {visual.setAttribute('aria-hidden','true');visual.innerHTML=visualIcons[item.visual]||visualIcons.photo;const badge=document.createElement('span');badge.className='coming-badge';badge.textContent='העבודות יעלו בקרוב';visual.append(badge);}
+    const info=document.createElement('div');info.className='work-info';const label=document.createElement('span');label.className='work-label';label.textContent=item.label;const h3=document.createElement('h3');h3.textContent=item.title;const description=document.createElement('p');description.textContent=item.description;info.append(label,h3,description);article.append(visual,info);grid.append(article);
+  });
+}
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});renderPortfolio(button.dataset.filter);}));
+document.querySelectorAll('.service-detail').forEach(button=>button.addEventListener('click',()=>{const service=content.services[button.dataset.service];openDialog(button,container=>{const eyebrow=document.createElement('p');eyebrow.className='eyebrow';eyebrow.textContent='שירותי VC Digital';const title=document.createElement('h2');title.id='dialog-title';title.textContent=service.title;const intro=document.createElement('p');intro.textContent=service.intro;const ul=document.createElement('ul');service.items.forEach(text=>{const li=document.createElement('li');li.textContent=text;ul.append(li);});const note=document.createElement('p');note.className='dialog-note';note.textContent=service.note;const link=document.createElement('a');link.className='button button-primary';link.textContent='בואו נדבר בוואטסאפ';link.href=`${whatsapp}?text=${encodeURIComponent('היי סלבה! אשמח לפרטים על השירות: '+service.title+'.')}`;link.target='_blank';link.rel='noopener noreferrer';container.append(eyebrow,title,intro,ul,note,link);});}));
+renderPortfolio();
+document.querySelector('#year').textContent=String(new Date().getFullYear());
