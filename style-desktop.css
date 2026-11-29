@@ -1,6 +1,6 @@
 @media (min-width: 801px) {
   body {
-    font-size: 17px;
+    font-size:21.25px;
     line-height: 1.55;
   }
 
@@ -27,12 +27,12 @@
     margin-bottom: 16px;
   }
   .hero-description {
-    font-size: 19px;
+    font-size:23.75px;
     line-height: 1.55;
     margin-bottom: 22px;
   }
   .hero-caption,
-  .hero-bottom { font-size: 14px; }
+  .hero-bottom { font-size:17.5px; }
   .hero-caption { margin-top: 15px; }
   .hero-bottom { padding-block: 12px; }
   .hero-art {
