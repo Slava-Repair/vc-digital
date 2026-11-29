@@ -72,7 +72,30 @@ window.VC_CONTENT = {
       width: 1370,
       height: 1370
     },
-    { id:'photo-1', category:'photo', type:'placeholder', title:'צילום ועיבוד תמונות', description:'בקרוב: תצלומים ודוגמאות לעיבוד תמונה.', visual:'photo', label:'צילום' },
+    {
+      id: 'wedding-album-spread',
+      category: 'photo',
+      type: 'image',
+      title: 'צילומי חתונה',
+      label: 'צילום',
+      description: 'שני צילומים של הזוג בעיצוב לאלבום החתונה.',
+      image: 'assets/wedding-album-spread.webp',
+      alt: 'שתי תמונות של הזוג ביום החתונה במסגרת מעוטרת',
+      width: 780,
+      height: 516
+    },
+    {
+      id: 'wedding-couple-portrait',
+      category: 'photo',
+      type: 'image',
+      title: 'דיוקן זוגי',
+      label: 'צילום',
+      description: 'דיוקן חתונה בלבוש יפני מסורתי.',
+      image: 'assets/wedding-couple-portrait.webp',
+      alt: 'בני הזוג בלבוש יפני מסורתי במסגרת עם ורדים',
+      width: 1500,
+      height: 2091
+    },
     {
       id: 'gady',
       category: 'moments',
