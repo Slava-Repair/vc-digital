@@ -5,6 +5,16 @@ window.VC_CONTENT = {
     { id:'identity', category:'design', type:'image', title:'השפה החזותית של VC Digital', description:'הלוגו והצבעוניות של הפרויקט.', image:'assets/vc-digital-logo.png', alt:'לוגו VC Digital עם סרט צילום וגלי קול', label:'קונספט למותג' },
     { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/vc-digital-37.jpg', label:'וידאו' },
     {
+      id: 'sweet-eighteen',
+      category: 'video',
+      type: 'video',
+      title: 'Sweet Eighteen',
+      label: 'סרטון פרסומת',
+      description: 'סרטון פרסומת המציג את המקום ואת חוויית ההגשה העצמית, מהבחירה ועד התוספות.',
+      src: 'assets/sweet-eighteen.mp4',
+      image: 'assets/sweet-eighteen.jpg'
+    },
+    {
       id: 'endless-waves-2013',
       category: 'video',
       type: 'video',
