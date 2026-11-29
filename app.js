@@ -85,7 +85,7 @@ function renderPortfolio(filter='all'){
     visual.className = `work-visual ${item.type === 'placeholder' ? 'placeholder visual-' + item.visual : 'has-image'}`;
     if(item.type==='image'){
       visual.type='button';visual.setAttribute('aria-label',`פתיחה: ${item.title}`);
-      const img=document.createElement('img');img.src=item.image;img.alt=item.alt||item.title;img.loading='lazy';img.width=1254;img.height=1254;visual.append(img);
+      const img=document.createElement('img');img.src=item.image;img.alt=item.alt||item.title;img.loading='lazy';img.width=item.width??1254;img.height=item.height??1254;visual.append(img);
       const expand=document.createElement('span');expand.className='expand-mark';expand.textContent='+';expand.setAttribute('aria-hidden','true');visual.append(expand);
       visual.addEventListener('click',()=>openDialog(visual,container=>{const title=document.createElement('h2');title.id='dialog-title';title.textContent=item.title;const image=document.createElement('img');image.src=item.image;image.alt=item.alt||item.title;image.className='dialog-image';container.append(title,image);}));
     } else if(isVideo){
@@ -132,6 +132,16 @@ function renderPortfolio(filter='all'){
       link.className = 'button button-outline work-site-link';
       link.textContent = `לאתר ${item.title}`;
       info.append(details, link);
+    }
+    if (item.pdf) {
+      const link = document.createElement('a');
+      link.href = item.pdf;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.className = 'button button-outline work-site-link';
+      link.textContent = 'לפתיחת קובץ ה־PDF';
+      link.style.marginBlockStart = '1rem';
+      info.append(link);
     }
     article.append(visual,info);grid.append(article);
   });

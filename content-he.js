@@ -4,6 +4,19 @@ window.VC_CONTENT = {
   portfolio: [
     { id:'identity', category:'design', type:'image', title:'השפה החזותית של VC Digital', description:'הלוגו והצבעוניות של הפרויקט.', image:'assets/vc-digital-logo.png', alt:'לוגו VC Digital עם סרט צילום וגלי קול', label:'קונספט למותג' },
     { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/vc-digital-37.jpg', label:'וידאו' },
+    {
+      id: 'transitions-poster',
+      category: 'design',
+      type: 'image',
+      title: 'מעברים',
+      label: 'עיצוב לדפוס',
+      description: 'מודעה לעיתון למופע המחול השנתי של בית הספר למחול במתנ״ס קולייר, 2013.',
+      image: 'assets/transitions-2013.jpg',
+      alt: 'מודעת ״מעברים״ עם דמויות לבנות ומטריות על רקע שחור',
+      width: 1013,
+      height: 1200,
+      pdf: 'assets/transitions-2013.pdf'
+    },
     { id:'photo-1', category:'photo', type:'placeholder', title:'צילום ועיבוד תמונות', description:'בקרוב: תצלומים ודוגמאות לעיבוד תמונה.', visual:'photo', label:'צילום' },
     {
       id: 'gady',
