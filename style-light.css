@@ -75,6 +75,85 @@ h1,h2,h3{letter-spacing:0;line-height:1.2}h1{font-size:clamp(62px,6.7vw,90px);fo
   max-width: 100%;
   padding: .65rem 1rem;
 }
+.portfolio-channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #abc6e390;
+  border-radius: 1.25rem;
+  background: linear-gradient(115deg, #eef7ff, #fff 70%);
+  box-shadow: 0 .7rem 2rem #245b9a0f;
+  scroll-margin-top: 7rem;
+}
+.portfolio-grid[data-filter='photo'] + .portfolio-channel,
+.portfolio-grid[data-filter='design'] + .portfolio-channel,
+.portfolio-grid[data-filter='web'] + .portfolio-channel {
+  display: none;
+}
+.channel-copy {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: clamp(.75rem, 2vw, 1.25rem);
+}
+.channel-copy h3 {
+  margin: 0 0 .35rem;
+  color: #15365d;
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+.channel-copy p {
+  margin: 0 0 .35rem;
+  color: #3d5d7b;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.channel-handle {
+  display: inline-block;
+  color: #426284;
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.channel-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(2.75rem, 6vw, 4.25rem);
+  aspect-ratio: 1.45;
+  border-radius: .72rem;
+  background: #bf1827;
+  box-shadow: 0 .4rem .9rem #941b2a26;
+}
+.channel-icon::before {
+  content: '';
+  width: .95rem;
+  height: 1.05rem;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateX(1px);
+  background: #fff;
+}
+.portfolio-channel .channel-link {
+  min-height: 2.75rem;
+  border: 1px solid #af1220;
+  background: #bf1827;
+  color: #fff;
+  font-size: 1rem;
+}
+.portfolio-channel .channel-link:hover {
+  background: #9f1320;
+}
+.portfolio-channel .channel-link:focus-visible {
+  outline: 2px solid #163e73;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .portfolio-channel .channel-link {
+    width: 100%;
+  }
+}
 @media (min-width: 801px) {
   .portfolio-grid[data-filter='web'] .work-web:only-child {
     grid-column: 1 / -1;
