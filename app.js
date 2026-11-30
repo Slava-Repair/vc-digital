@@ -23,6 +23,49 @@ const visualIcons = {
 };
 function openDialog(trigger, fill){dialogTrigger=trigger;dialogContent.replaceChildren();fill(dialogContent);dialog.showModal();document.body.classList.add('dialog-open');}
 function closeDialog(){dialog.close();}
+function setImageExpanded(expanded) {
+  dialog.classList.toggle('image-expanded', expanded);
+  const toggle = dialogContent.querySelector('.image-expand');
+  if (toggle) {
+    toggle.setAttribute('aria-pressed', String(expanded));
+    toggle.setAttribute('aria-label', expanded ? 'חזרה לגודל רגיל' : 'הצגה במסך מלא');
+    toggle.title = expanded ? 'חזרה לגודל רגיל' : 'הצגה במסך מלא';
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (expanded ? 'M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5' : 'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5') + '"/></svg>';
+  }
+}
+dialog.addEventListener('cancel', event => {
+  if (dialog.classList.contains('image-expanded')) {
+    event.preventDefault();
+    setImageExpanded(false);
+  }
+});
+function openPortfolioImage(trigger, item) {
+  openDialog(trigger, container => {
+    const title = document.createElement('h2');
+    title.id = 'dialog-title';
+    title.textContent = item.title;
+    const viewer = document.createElement('div');
+    viewer.className = 'image-viewer';
+    const imageButton = document.createElement('button');
+    imageButton.type = 'button';
+    imageButton.className = 'image-surface';
+    imageButton.setAttribute('aria-label', 'הגדלת התמונה: ' + item.title);
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = item.alt || item.title;
+    image.className = 'dialog-image';
+    imageButton.append(image);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'image-expand';
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>';
+    toggle.addEventListener('click', () => setImageExpanded(!dialog.classList.contains('image-expanded')));
+    imageButton.addEventListener('click', () => setImageExpanded(!dialog.classList.contains('image-expanded')));
+    viewer.append(imageButton, toggle);
+    container.append(title, viewer);
+    setImageExpanded(false);
+  });
+}
 dialog.querySelector('.dialog-close').addEventListener('click',closeDialog);
 dialog.addEventListener('close', () => {
   const video = dialogContent.querySelector('video');
@@ -31,6 +74,7 @@ dialog.addEventListener('close', () => {
     video.removeAttribute('src');
     video.load();
   }
+  dialog.classList.remove('image-expanded');
   dialogContent.replaceChildren();
   document.body.classList.remove('dialog-open');
   dialogTrigger?.focus();
@@ -87,7 +131,7 @@ function renderPortfolio(filter='all'){
       visual.type='button';visual.setAttribute('aria-label',`פתיחה: ${item.title}`);
       const img=document.createElement('img');img.src=item.image;img.alt=item.alt||item.title;img.loading='lazy';img.width=item.width??1254;img.height=item.height??1254;visual.append(img);
       const expand=document.createElement('span');expand.className='expand-mark';expand.textContent='+';expand.setAttribute('aria-hidden','true');visual.append(expand);
-      visual.addEventListener('click',()=>openDialog(visual,container=>{const title=document.createElement('h2');title.id='dialog-title';title.textContent=item.title;const image=document.createElement('img');image.src=item.image;image.alt=item.alt||item.title;image.className='dialog-image';container.append(title,image);}));
+      visual.addEventListener('click', () => openPortfolioImage(visual, item));
     } else if(isVideo){
       visual.type = 'button';
       visual.setAttribute('aria-label', `צפייה: ${item.title}`);
@@ -163,3 +207,4 @@ const portfolioParams = new URLSearchParams(location.search);
 const linkedFilter = portfolioParams.get('portfolio') ?? (portfolioParams.get('view') === 'room-to-shine' ? 'web' : 'all');
 selectPortfolioFilter(portfolioFilters.some(button => button.dataset.filter === linkedFilter) ? linkedFilter : 'all');
 document.querySelector('#year').textContent=String(new Date().getFullYear());
+

@@ -149,19 +149,27 @@ h1, h2, h3, p, .channel-handle { overflow-wrap: anywhere; }
   .contact-details a { overflow-wrap: anywhere; }
 }
 
-/* Give the mobile help copy a stable column instead of a zero flex basis. */
+
+/* Keep mobile help text in a stable column. */
 @media (max-width: 800px) {
-  .help-strip {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-  }
+  .help-strip { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
   .help-strip > div:nth-child(2) { min-width: 0; }
   .help-strip h3, .help-strip p { overflow-wrap: normal; }
-  .help-strip .button {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    margin: 0;
-    width: 100%;
-  }
+  .help-strip .button { grid-column: 1 / -1; justify-self: stretch; margin: 0; width: 100%; }
 }
+
+/* Images expand inside the current page; the normal dialog stays unchanged. */
+.image-viewer { position: relative; }
+.image-surface { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; border-radius: 12px; }
+.image-surface .dialog-image { display: block; width: 100%; margin: 0; }
+.image-expand { position: absolute; inset-inline-end: 12px; bottom: 12px; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #c2d4e9; border-radius: 10px; background: #102340e8; color: #fff; cursor: pointer; }
+.image-expand svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; }
+.image-surface:focus-visible, .image-expand:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.detail-dialog.image-expanded { box-sizing: border-box; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #081221; overflow: hidden; }
+.image-expanded #dialog-title { display: none; }
+.image-expanded #dialog-content, .image-expanded .image-viewer, .image-expanded .image-surface { width: 100%; height: 100%; }
+.image-expanded .image-surface { cursor: zoom-out; border-radius: 0; padding: 60px 12px 72px; box-sizing: border-box; }
+.image-expanded .dialog-image { width: 100%; height: 100%; max-height: none; object-fit: contain; border-radius: 0; }
+.image-expanded .dialog-close { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); }
+.image-expanded .image-expand { bottom: max(12px, env(safe-area-inset-bottom)); }
+
