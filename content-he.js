@@ -2,7 +2,7 @@
 window.VC_CONTENT = {
   contact: { phone: '052-239-5151', international: '972522395151', email: 'demslava@gmail.com' },
   portfolio: [
-    { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37.mp4', image:'assets/37-percent-poster.webp', label:'וידאו' },
+    { id:'video-37', category:'video', type:'video', title:'37%', description:'צילום ועריכה: סלבה.', src:'assets/vc-digital-37-full.mp4', image:'assets/37-percent-poster.webp', label:'וידאו' },
     {
       id: 'sweet-eighteen',
       category: 'video',
