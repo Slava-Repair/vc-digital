@@ -148,3 +148,20 @@ h1, h2, h3, p, .channel-handle { overflow-wrap: anywhere; }
   .hero .button { max-width: 100%; }
   .contact-details a { overflow-wrap: anywhere; }
 }
+
+/* Give the mobile help copy a stable column instead of a zero flex basis. */
+@media (max-width: 800px) {
+  .help-strip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .help-strip > div:nth-child(2) { min-width: 0; }
+  .help-strip h3, .help-strip p { overflow-wrap: normal; }
+  .help-strip .button {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    margin: 0;
+    width: 100%;
+  }
+}
