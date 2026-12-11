@@ -36,13 +36,13 @@
   .hero-caption { margin-top: 15px; }
   .hero-bottom { padding-block: 12px; }
   .hero-art {
-    width: min(100%, 318px);
+    width: min(100%, 356px);
     justify-self: center;
     padding: 0;
   }
   .logo-panel {
     border-radius: 16px;
-    transform: rotateZ(10deg);
+    transform: rotateZ(5deg);
   }
   .hero-art .art-tag,
   .hero-art .art-orbit,
