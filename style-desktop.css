@@ -42,7 +42,7 @@
   }
   .logo-panel {
     border-radius: 16px;
-    transform: none;
+    transform: rotateZ(10deg);
   }
   .hero-art .art-tag,
   .hero-art .art-orbit,
