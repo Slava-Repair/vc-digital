@@ -40,6 +40,19 @@
     justify-self: center;
     padding: 0;
   }
+  .hero-art::after {
+    content: '';
+    position: absolute;
+    inset: -12% -10%;
+    pointer-events: none;
+    z-index: 2;
+    --guide-color: #ef493e;
+    background:
+      linear-gradient(var(--guide-color), var(--guide-color)) left 5% top 7% / 91% 2px no-repeat,
+      linear-gradient(var(--guide-color), var(--guide-color)) left 1% bottom 7% / 94% 2px no-repeat,
+      linear-gradient(var(--guide-color), var(--guide-color)) left 6% top 0 / 2px 96% no-repeat,
+      linear-gradient(var(--guide-color), var(--guide-color)) right 6% bottom 0 / 2px 94% no-repeat;
+  }
   .logo-panel {
     border-radius: 16px;
     transform: rotateZ(5deg);
